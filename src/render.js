@@ -23,21 +23,17 @@ function esc(value) {
 function windowHtml(video, options) {
   const meta = options.meta || video.meta;
   const eager = Boolean(options.eager);
-  const anchor = options.anchor ? ` id="${esc(options.anchor)}"` : "";
+  const anchor = ` id="${esc(options.anchor || `video-${video.id}`)}"`;
   const loading = eager ? "eager" : "lazy";
   const priority = eager ? ' fetchpriority="high"' : "";
   return `<figure class="window-block"${anchor}>
   <div class="window">
-    <a class="window__open" href="${esc(watchUrl(video.id))}" data-id="${esc(video.id)}" data-title="${esc(video.title)}" target="_blank" rel="noopener noreferrer">
+    <button class="window__open" type="button" data-id="${esc(video.id)}" data-title="${esc(video.title)}" aria-label="Play ${esc(video.title)}">
       <span class="window__glass">
-        <picture>
-          <source type="image/webp" srcset="./images/posters/${esc(video.poster)}.webp" />
-          <img src="./images/posters/${esc(video.poster)}.jpg" alt="${esc(video.alt)}" width="1600" height="1000" loading="${loading}" decoding="async"${priority} />
-        </picture>
+        ${video.people ? `<span class="window__poster">${esc(video.collection)}</span>` : `<img src="https://i.ytimg.com/vi/${esc(video.id)}/maxresdefault.jpg" data-thumbnail="${esc(video.id)}" alt="" width="1600" height="1000" loading="${loading}" decoding="async"${priority} />`}
       </span>
       <span class="play" aria-hidden="true"></span>
-      <span class="window__label">Watch on YouTube</span>
-    </a>
+    </button>
   </div>
   <figcaption class="window-block__cap">
     <p class="window-block__title">${esc(video.title)}</p>
@@ -53,7 +49,7 @@ function stopInner(stop) {
   if (!stop.id) {
     return `${tick}${name}${meta}`;
   }
-  return `<a href="${esc(watchUrl(stop.id))}" target="_blank" rel="noopener noreferrer">
+  return `<a href="./places.html#video-${esc(stop.id)}">
     ${tick}${name}${meta}
   </a>`;
 }

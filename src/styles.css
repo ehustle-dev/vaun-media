@@ -1218,3 +1218,74 @@ button, input, textarea, select { font-family: inherit; }
   .btn--primary::after,
   .nav-toggle span { transition: none; }
 }
+/* Shared inline players and photo-led page openings. */
+.window__open {
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  background: transparent;
+  color: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.window::after { display: none; }
+.window { padding: 0; border-radius: 8px; overflow: hidden; }
+.window__glass, .window__open, .window iframe { border-radius: 8px; }
+.window__open:hover .play::before,
+.window__open:focus-visible .play::before {
+  width: 0;
+  height: 0;
+  border: solid;
+  border-width: 7px 0 7px 12px;
+  border-color: transparent transparent transparent var(--stripe);
+  background: transparent;
+  margin-left: 3px;
+}
+.hero {
+  background:
+    linear-gradient(90deg, rgba(14, 26, 63, 0.9), rgba(14, 26, 63, 0.45)),
+    url("../images/posters/poster-sapa-funicular.jpg") center / cover;
+  color: #fff;
+}
+.hero .hero__lead,
+.hero .window-block__meta { color: #fff; }
+.hero .btn--primary { background: #fff; color: var(--deep); border-color: #fff; }
+.hero .btn--ghost { color: #fff; border-color: #fff; }
+.hero .contact-phone,
+.hero .contact-mail,
+.hero .contact-row { color: #fff; }
+.hero__band { background: transparent; margin: 0; padding: 2rem 0; border-radius: 0; }
+.hero__center { padding-block: 4rem; }
+.hero__preview { background: var(--night); padding: 1.5rem; border-radius: 8px; }
+.window--empty { display: none; }
+.contact-phone { font-size: 1.25rem; }
+.bar-phone { font-size: 0.85rem; text-decoration: none; }
+@media (max-width: 900px) {
+  .carriage__row,
+  .carriage__row--2,
+  .carriage__row--4 {
+    display: grid;
+    grid-template-columns: 1fr;
+    overflow: visible;
+    gap: 2rem;
+  }
+  .carriage__row > .window-block { width: 100%; }
+}
+:root {
+  --t-h1: clamp(2.4rem, 4.3vw, 3.6rem);
+  --t-big: clamp(2rem, 3.4vw, 3rem);
+}
+.window__poster {
+  display: flex;
+  align-items: flex-start;
+  padding: 1.5rem;
+  height: 100%;
+  color: #fff;
+  text-align: left;
+  font-size: clamp(1.1rem, 2vw, 1.75rem);
+  font-weight: 800;
+}
+.hero__preview .line-stop__name,
+.hero__preview .line-stop__meta { color: #fff; }
+.window-block { margin: 0; min-width: 0; }

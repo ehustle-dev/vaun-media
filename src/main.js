@@ -1,3 +1,14 @@
+document.querySelectorAll("img[data-thumbnail]").forEach((img) => {
+  const fallback = () => {
+    if (img.dataset.fallback) return;
+    img.dataset.fallback = "1";
+    img.src = `https://i.ytimg.com/vi/${img.dataset.thumbnail}/hqdefault.jpg`;
+  };
+  img.addEventListener("error", fallback);
+  img.addEventListener("load", () => { if (img.naturalWidth < 200) fallback(); });
+  if (img.complete && img.naturalWidth < 200) fallback();
+});
+
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function fitRoutePreview() {
@@ -52,20 +63,22 @@ if (toggle && nav) {
   });
 }
 
-document.querySelectorAll(".window__open").forEach((link) => {
-  const title = link.getAttribute("data-title") || "";
-  link.addEventListener("click", (event) => {
+document.querySelectorAll(".window__open").forEach((opener) => {
+  const title = opener.getAttribute("data-title") || "";
+  opener.addEventListener("click", (event) => {
     event.preventDefault();
-    const id = link.getAttribute("data-id");
-    const frame = link.closest(".window");
+    const id = opener.getAttribute("data-id");
+    const frame = opener.closest(".window");
     if (!id || !frame) return;
     const iframe = document.createElement("iframe");
-    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0`;
+    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&playsinline=1`;
     iframe.title = title;
+    iframe.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
     iframe.allowFullscreen = true;
-    iframe.setAttribute("allow", "fullscreen; picture-in-picture");
+    iframe.setAttribute("allowfullscreen", "");
     iframe.referrerPolicy = "strict-origin-when-cross-origin";
     frame.replaceChildren(iframe);
+    iframe.focus();
   });
 });
 
